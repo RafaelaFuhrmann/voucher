@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b0c">
+  <title>Pixel Game Voucher · €30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #080b0c;
+      --panel: #111719;
+      --mint: #72f1b8;
+      --pink: #ff6b9d;
+      --yellow: #ffe66d;
+      --white: #f3f7f5;
+      --muted: #9bacaa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+      overflow-x: hidden;
+      color: var(--white);
+      background-color: var(--black);
+      background-image: linear-gradient(rgba(114,241,184,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(114,241,184,.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+      font-family: 'VT323', monospace;
+    }
+
+    .voucher {
+      position: relative;
+      isolation: isolate;
+      width: min(760px, 100%);
+      padding: clamp(26px, 6vw, 58px);
+      overflow: hidden;
+      border: 4px solid var(--mint);
+      background: var(--panel);
+      box-shadow: 10px 10px 0 #183a32, 0 0 42px rgba(114,241,184,.12);
+    }
+
+    .voucher::before, .voucher::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      width: 150px;
+      height: 150px;
+      opacity: .14;
+      background: repeating-conic-gradient(var(--mint) 0% 25%, transparent 0% 50%) 0 0 / 24px 24px;
+    }
+    .voucher::before { top: -50px; right: -25px; }
+    .voucher::after { bottom: -75px; left: -30px; }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--mint);
+      font-size: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .badge { padding: 5px 9px; color: var(--black); background: var(--yellow); font-size: 18px; }
+
+    .pixel-heart { display: inline-block; color: var(--pink); font-size: 26px; text-shadow: 3px 0 #a7335b; }
+    h1 {
+      margin: 42px 0 14px;
+      color: var(--white);
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(27px, 6vw, 48px);
+      line-height: 1.4;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 #265344;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: clamp(21px, 4vw, 27px); }
+
+    .amount-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 24px);
+      margin: 38px 0 30px;
+      padding: 20px 10px;
+      border-top: 2px dashed #385249;
+      border-bottom: 2px dashed #385249;
+    }
+    .coin { color: var(--yellow); font-size: 38px; text-shadow: 3px 3px 0 #957d22; }
+    .amount { color: var(--yellow); font-family: 'Press Start 2P', monospace; font-size: clamp(52px, 12vw, 92px); letter-spacing: -5px; text-shadow: 5px 5px 0 #554713; }
+
+    .message { margin: 0; text-align: center; font-size: clamp(22px, 4vw, 29px); line-height: 1.3; }
+    .message strong { color: var(--mint); font-weight: normal; }
+    .pixel-row { display: flex; justify-content: center; gap: 8px; margin: 32px 0 26px; }
+    .pixel { width: 12px; height: 12px; background: var(--mint); box-shadow: 20px 0 var(--mint), 40px 0 var(--mint); margin-right: 40px; }
+    .pixel:nth-child(2) { background: var(--pink); box-shadow: 20px 0 var(--pink), 40px 0 var(--pink); }
+    .pixel:nth-child(3) { background: var(--yellow); box-shadow: 20px 0 var(--yellow), 40px 0 var(--yellow); }
+
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 34px; }
+    .field { min-width: 0; color: var(--muted); font-size: 20px; }
+    .line { height: 25px; margin-top: 2px; border-bottom: 2px solid #53635e; }
+    .footer { margin-top: 34px; color: #71817c; text-align: center; font-size: 18px; letter-spacing: 1px; }
+    .footer span { color: var(--pink); }
+
+    @media (max-width: 480px) {
+      .voucher { box-shadow: 6px 6px 0 #183a32; }
+      h1 { margin-top: 30px; }
+      .fields { gap: 18px; }
+      .topline { font-size: 17px; }
+    }
+    @media print {
+      @page { size: A5 landscape; margin: 10mm; }
+      body { min-height: 0; padding: 0; background: #080b0c !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .voucher { width: 100%; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="voucher" aria-label="€30 game voucher">
+    <div class="topline"><span><span class="pixel-heart" aria-hidden="true">♥</span> A gift for Player 2</span><span class="badge">LEVEL UP!</span></div>
+    <h1>Game<br>on!</h1>
+    <p class="subtitle">A voucher for your next gaming mission</p>
+
+    <div class="amount-wrap" aria-label="30 Euro">
+      <span class="coin" aria-hidden="true">◉</span>
+      <span class="amount">30 €</span>
+      <span class="coin" aria-hidden="true">◉</span>
+    </div>
+
+    <p class="message">For new <strong>worlds</strong>, epic <strong>loot</strong><br>and endless playtime.</p>
+    <div class="pixel-row" aria-hidden="true"><i class="pixel"></i><i class="pixel"></i><i class="pixel"></i></div>
+
+    <div class="fields">
+      <div class="field">TO CR4ZYCOMET<div class="line"></div></div>
+      <div class="field">FROM SOLA<div class="line"></div></div>
+    </div>
+    <div class="footer">VOUCHER · €30 · <span>GG!</span></div>
+  </main>
+</body>
+</html>
+
